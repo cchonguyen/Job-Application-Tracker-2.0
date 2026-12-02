@@ -4,6 +4,7 @@ import { cleanErrorMessage } from './geminiClient.ts';
 import { AshbyProvider } from './providers/ashby.provider.ts';
 import { BambooHrProvider } from './providers/bamboohr.provider.ts';
 import { AtsProvider } from './providers/base.provider.ts';
+import { CareerPuckProvider } from './providers/careerpuck.provider.ts';
 import { GreenhouseProvider } from './providers/greenhouse.provider.ts';
 import { LeverProvider } from './providers/lever.provider.ts';
 import { PinpointProvider } from './providers/pinpoint.provider.ts';
@@ -83,6 +84,7 @@ export class JobParsingEngine {
     new PinpointProvider(),
     new BambooHrProvider(),
     new WorkdayProvider(),
+    new CareerPuckProvider(),
   ];
 
   /**
@@ -205,7 +207,7 @@ export class JobParsingEngine {
           name: 'ATS Signature Detector',
           status: 'skipped',
           details:
-            'URL does not match a supported Tier 1 ATS API pattern (Greenhouse, Lever, Workable, Ashby, SmartRecruiters, Recruitee, Pinpoint, BambooHR, Workday). Proceeding to Tier 2.',
+            'URL does not match a supported Tier 1 ATS API pattern (Greenhouse, Lever, Workable, Ashby, SmartRecruiters, Recruitee, Pinpoint, BambooHR, Workday, CareerPuck). Proceeding to Tier 2.',
         });
       }
     }
