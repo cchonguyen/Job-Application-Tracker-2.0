@@ -465,5 +465,37 @@ describe('atsDetect & canonicalizeJobUrl', () => {
         unwrappedFrom: wrapped,
       });
     });
+
+    it('detects CareerPuck job-board URL even when ashby_jid query param is present', () => {
+      const url =
+        'https://app.careerpuck.com/job-board/thymecare/job/ae170ba4-6f59-4423-895e-a798f5769bd9?ashby_jid=ae170ba4-6f59-4423-895e-a798f5769bd9&utm_source=gY95GV3eXB&src=LinkedIn&atsJobId=ae170ba4-6f59-4423-895e-a798f5769bd9';
+      const result = detectAts(url);
+      expect(result.type).toBe('careerpuck');
+      expect(result.board).toBe('thymecare');
+      expect(result.jobId).toBe('ae170ba4-6f59-4423-895e-a798f5769bd9');
+    });
+
+    it('detects clean CareerPuck URL and trims /apply suffix', () => {
+      const result = detectAts(
+        'https://app.careerpuck.com/job-board/thymecare/job/ae170ba4-6f59-4423-895e-a798f5769bd9/apply'
+      );
+      expect(result).toEqual({
+        type: 'careerpuck',
+        board: 'thymecare',
+        jobId: 'ae170ba4-6f59-4423-895e-a798f5769bd9',
+        canonicalUrl:
+          'https://app.careerpuck.com/job-board/thymecare/job/ae170ba4-6f59-4423-895e-a798f5769bd9',
+        unwrappedFrom: undefined,
+      });
+    });
+
+    it('detects CareerPuck jobId from atsJobId or ashby_jid when missing from path', () => {
+      const result = detectAts(
+        'https://app.careerpuck.com/job-board/thymecare?atsJobId=ae170ba4-6f59-4423-895e-a798f5769bd9'
+      );
+      expect(result.type).toBe('careerpuck');
+      expect(result.board).toBe('thymecare');
+      expect(result.jobId).toBe('ae170ba4-6f59-4423-895e-a798f5769bd9');
+    });
   });
 });

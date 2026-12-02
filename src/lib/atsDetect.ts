@@ -19,6 +19,7 @@ export type AtsProviderType =
   | 'pinpoint'
   | 'rippling'
   | 'dover'
+  | 'careerpuck'
   // Mid-Market HRIS & Portals
   | 'breezy'
   | 'personio'
@@ -809,6 +810,30 @@ export function detectAts(urlStr: string): AtsDetection {
       canonicalUrl,
       unwrappedFrom,
     };
+  }
+
+  // 30.5. CareerPuck check:
+  // e.g. app.careerpuck.com/job-board/{board}/job/{jobId}
+  // Must run before the embedded ?ashby_jid= fallback because CareerPuck URLs often carry ?ashby_jid=...
+  if (host.includes('careerpuck.com')) {
+    const parts = pathname.split('/').filter(Boolean);
+    const jbIdx = parts.indexOf('job-board');
+    const jobIdx = parts.indexOf('job');
+    const board = jbIdx !== -1 && parts[jbIdx + 1] ? parts[jbIdx + 1] : undefined;
+    const jobId =
+      (jobIdx !== -1 && parts[jobIdx + 1]) ||
+      searchParams.get('atsJobId') ||
+      searchParams.get('ashby_jid') ||
+      undefined;
+    if (board) {
+      return {
+        type: 'careerpuck',
+        board,
+        jobId,
+        canonicalUrl,
+        unwrappedFrom,
+      };
+    }
   }
 
   // 31. Embedded Greenhouse or Ashby check on custom domains
