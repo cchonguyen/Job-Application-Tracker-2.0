@@ -8,7 +8,7 @@ Project profile adopting Harness UI (`.harness/design-system/tokens.css`, `bundl
 - **Secondary accent overrides:** The user theme picker retains `emerald`, `amber`, `rose`, and `indigo` as optional personal overrides.
 - **Theme mode:** Light, dark, and system (`light`, `dark`, `system`), defaulting to `dark` (design playbook, 2026-12-07) while resolving `system` via `prefers-color-scheme` and setting both `data-mode` and `data-theme` on `<html>`. No `theme-lock`.
 - **Density:** `comfortable` (`body` / `14px`–`15px`) with `compact` spreadsheet cells (`32px`) for dense pipeline scanning.
-- **Font display override:** Uses the system sans stack (`--font-sans`) rather than Newsreader for high-density spreadsheet/CRM utility.
+- **Font display:** `Space Grotesk` (500, 600, 700 via Google Fonts, `--font-display`) for headings, titles, and `CompanyLogo` monogram fallbacks; system sans for dense spreadsheet body and mono for labels.
 - **Voice warmth:** `Plain` — capable, specific, honest, no exclamation marks or celebrations.
 
 ## Playbook departures and choices (2026-12-07)
