@@ -24,7 +24,7 @@ export const THEME_ACCENTS: { id: ThemeAccent; label: string; swatch: string }[]
 ];
 
 export const DEFAULT_THEME: ThemePreference = {
-  mode: 'light',
+  mode: 'dark',
   accent: 'cyan',
 };
 

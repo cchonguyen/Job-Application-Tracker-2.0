@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+/*
+ * Design playbook (2026-12-07): square corners. Cards, panels and modals
+ * (rounded-xl / rounded-2xl and up) go fully square; controls (rounded,
+ * rounded-md, rounded-lg) keep a 2px edge so they still read as pressable.
+ * rounded-full stays round for dots, progress bars, toggles and swatches.
+ */
+@theme {
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+}
+
 html,
 body,
 #root {
@@ -338,7 +355,7 @@ html {
   min-height: 44px;
   padding: 0 0.625rem;
   border: 1px solid var(--color-slate-200);
-  border-radius: 0.5rem;
+  border-radius: 2px;
   background: var(--color-white);
   color: var(--color-slate-700);
   font-size: 12px;
@@ -373,7 +390,7 @@ html {
   gap: 0.75rem;
   padding: 0.75rem;
   border: 1px solid var(--color-slate-200);
-  border-radius: 0.75rem;
+  border-radius: 0;
   background: var(--color-white);
 }
 
@@ -397,7 +414,7 @@ html {
   min-height: 44px;
   padding: 0 0.75rem;
   border: 1px solid var(--color-slate-200);
-  border-radius: 9999px;
+  border-radius: 2px;
   background: var(--color-slate-50);
   color: var(--color-slate-600);
   font-size: 16px;
@@ -466,7 +483,7 @@ html {
   min-height: 36px;
   padding: 0 0.625rem;
   border: 1px solid var(--color-slate-200);
-  border-radius: 9999px;
+  border-radius: 2px;
   background: var(--color-slate-50);
   color: var(--color-slate-600);
   font-size: 12px;
@@ -524,5 +541,101 @@ html {
   .ui-filter-trigger,
   .ui-pill {
     transition: none;
+  }
+}
+
+/* --- Design playbook: solid fills, square tags, settled motion --- */
+
+/*
+ * Tags: padded rounded-full pills (status badges, count chips) become square
+ * tags. Dots, bars, toggles and swatches have no horizontal padding, so they
+ * keep their round shape.
+ */
+.rounded-full[class*="px-"],
+.rounded {
+  border-radius: 2px;
+}
+
+/*
+ * Soft solid instead of faux neon: a pale fill with a same-hue hairline
+ * border and same-hue text reads as an outlined glow. Drop the hairline and
+ * let the fill carry the colour. Covers badges, alerts and notices that pair
+ * a -50/-100 fill with a -100/-200/-300 border of the same hue.
+ */
+:is(
+  [class*="bg-rose-50"], [class*="bg-rose-100"],
+  [class*="bg-amber-50"], [class*="bg-amber-100"],
+  [class*="bg-emerald-50"], [class*="bg-emerald-100"],
+  [class*="bg-blue-50"], [class*="bg-blue-100"],
+  [class*="bg-purple-50"], [class*="bg-purple-100"],
+  [class*="bg-teal-50"], [class*="bg-teal-100"],
+  [class*="bg-sky-50"], [class*="bg-sky-100"],
+  [class*="bg-orange-50"], [class*="bg-orange-100"],
+  [class*="bg-indigo-50"], [class*="bg-indigo-100"]
+):is(
+  [class*="border-rose-1"], [class*="border-rose-2"], [class*="border-rose-3"],
+  [class*="border-amber-1"], [class*="border-amber-2"], [class*="border-amber-3"],
+  [class*="border-emerald-1"], [class*="border-emerald-2"], [class*="border-emerald-3"],
+  [class*="border-blue-1"], [class*="border-blue-2"], [class*="border-blue-3"],
+  [class*="border-purple-1"], [class*="border-purple-2"], [class*="border-purple-3"],
+  [class*="border-teal-1"], [class*="border-teal-2"], [class*="border-teal-3"],
+  [class*="border-sky-1"], [class*="border-sky-2"], [class*="border-sky-3"],
+  [class*="border-orange-1"], [class*="border-orange-2"], [class*="border-orange-3"],
+  [class*="border-indigo-1"], [class*="border-indigo-2"]
+):not(:focus-visible) {
+  border-color: transparent;
+}
+
+/*
+ * Motion: fast (160 to 200 ms) with a small settle. Buttons get a light
+ * press spring; nothing tilts or loops while you work.
+ */
+@layer base {
+:root {
+  --jat-ease-settle: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --jat-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:not(:disabled),
+[role="button"],
+a.ui-pill {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: var(--jat-ease-out);
+}
+
+button:not(:disabled):active,
+[role="button"]:active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+button:not(:disabled):not(:active),
+[role="button"]:not(:active) {
+  transition-timing-function: var(--jat-ease-settle);
+}
+
+input,
+select,
+textarea {
+  transition: border-color 160ms var(--jat-ease-out), box-shadow 160ms var(--jat-ease-out),
+    background-color 160ms var(--jat-ease-out);
+}
+}
+
+/* One guard for everything: no motion when the system asks for less. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  button:active,
+  [role="button"]:active {
+    transform: none;
   }
 }

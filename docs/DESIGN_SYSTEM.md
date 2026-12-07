@@ -19,7 +19,7 @@ The app is a quiet, dense work tool. It should feel like a well-kept spreadsheet
 | Principle | What it means on screen |
 |---|---|
 | **Calm by default** | Neutral slate surfaces carry almost everything. Color is reserved for meaning (status, accent, warnings), so it stays legible. |
-| **Dense, not cramped** | Small type (`text-xs`) and tight spacing fit a whole pipeline on one screen. Generous radius and soft borders keep it from feeling crowded. |
+| **Dense, not cramped** | Small type (`text-xs`) and tight spacing fit a whole pipeline on one screen. Square corners, solid fills and clear bands keep it from feeling crowded. |
 | **One accent, chosen by the user** | Interactive elements share a single accent hue. The user can switch it (five options, defaulting to `cyan`); the app never hard-codes a brand color into a component. |
 | **Meaning never depends on the accent** | Status and warning colors come from fixed hues outside the accent scale, so "Interviewing" looks the same under every accent and in both modes. |
 | **Color is never the only signal** | Every status pairs a hue with an icon and a text label. |
@@ -85,7 +85,7 @@ Each accent is a full 11-step scale (50 to 950) taken from the matching palette.
 
 ### 3.3 Dark mode
 
-Dark mode is a remap, not a second set of classes. `src/lib/theme.ts` and the pre-paint script in `index.html` resolve `system` via `prefers-color-scheme` and keep both `data-mode` and `data-theme` synced on `<html>` (`light` or `dark`, defaulting to `light`), alongside `data-accent`. With `data-mode="dark"` on `<html>`:
+Dark mode is a remap, not a second set of classes. `src/lib/theme.ts` and the pre-paint script in `index.html` resolve `system` via `prefers-color-scheme` and keep both `data-mode` and `data-theme` synced on `<html>` (`light` or `dark`, defaulting to `dark`), alongside `data-accent`. With `data-mode="dark"` on `<html>`:
 
 - The slate scale is inverted (`slate-50` becomes the darkest surface, `slate-900` the lightest text), all on a cool blue-gray hue (oklch hue about 255 to 265).
 - `--color-white` becomes a dark surface (`oklch(22% 0.03 265)`), so `bg-white` cards stay cards.
@@ -103,13 +103,13 @@ Pipeline statuses use fixed hues, defined once in `src/lib/statusMeta.ts` (`STAT
 
 | Status | Hue | Icon (lucide) | Badge | Icon tint | Dot / card border |
 |---|---|---|---|---|---|
-| Saved | slate | `Bookmark` | `bg-slate-100 text-slate-700 border-slate-200` | `slate-500` | `slate-400` |
-| Applied | amber | `Send` | `bg-amber-50 text-amber-800 border-amber-300` | `amber-500` | `amber-500` |
-| Interviewing | blue | `Calendar` | `bg-blue-50 text-blue-700 border-blue-200` | `blue-600` | `blue-600` |
-| Offer | purple | `Award` | `bg-purple-50 text-purple-700 border-purple-200` | `purple-600` | `purple-600` |
-| Accepted | teal | `CheckCircle2` | `bg-teal-50 text-teal-700 border-teal-200` | `teal-600` | `teal-500` |
-| Rejected | rose | `XCircle` | `bg-rose-50 text-rose-700 border-rose-200` | `rose-600` | `rose-500` |
-| Declined | stone | `Ban` | `bg-stone-100 text-stone-700 border-stone-200` | `stone-600` | `stone-500` |
+| Saved | slate | `Bookmark` | `bg-slate-100 text-slate-800 border-transparent` | `slate-500` | `slate-400` |
+| Applied | amber | `Send` | `bg-amber-100 text-amber-800 border-transparent` | `amber-500` | `amber-500` |
+| Interviewing | blue | `Calendar` | `bg-blue-100 text-blue-800 border-transparent` | `blue-600` | `blue-600` |
+| Offer | purple | `Award` | `bg-purple-100 text-purple-800 border-transparent` | `purple-600` | `purple-600` |
+| Accepted | teal | `CheckCircle2` | `bg-teal-100 text-teal-800 border-transparent` | `teal-600` | `teal-500` |
+| Rejected | rose | `XCircle` | `bg-rose-100 text-rose-800 border-transparent` | `rose-600` | `rose-500` |
+| Declined | stone | `Ban` | `bg-stone-100 text-stone-800 border-transparent` | `stone-600` | `stone-500` |
 
 Rules:
 - One hue per status across badge, icon, menu chip and dot. `STATUS_META` also carries a `borderAccent` class for a 4 px card left border; no screen uses it yet.
@@ -149,23 +149,26 @@ Weights: `font-semibold` is the default emphasis, `font-bold` for titles and val
 
 **Spacing.** Tight 4 px rhythm. Gaps are `gap-1.5` or `gap-2` inside controls and `gap-3` between groups. Controls use `px-3 py-1.5` (compact) or `px-4 py-2` (primary). Panels use `p-3` to `p-4`; modals `p-5` to `p-6`.
 
-**Radius.**
+**Radius.** Square, per the design playbook. `src/index.css` sets the Tailwind radius scale in `@theme`, so markup keeps its `rounded-*` classes and the theme decides the shape.
 
-| Element | Class |
-|---|---|
-| Inputs, buttons, menus, small cards | `rounded-lg` |
-| Cards, panels, callouts | `rounded-xl` |
-| Modals and dialogs | `rounded-t-2xl sm:rounded-2xl` (mobile bottom sheet on phones; `JobDetailModal` uses `rounded-t-3xl sm:rounded-2xl`) |
-| Pills, dots, avatars, progress bars | `rounded-full` |
+| Element | Class | Renders |
+|---|---|---|
+| Inputs, buttons, menus, small cards | `rounded`, `rounded-md`, `rounded-lg` | 2 px |
+| Cards, panels, callouts, modals | `rounded-xl`, `rounded-2xl`, `rounded-3xl` | 0 (square) |
+| Tags and count chips (`rounded-full` with horizontal padding) | `rounded-full px-*` | 2 px |
+| Dots, avatars, progress bars, toggles, swatches | `rounded-full` | round |
+
+**Fills, not outlines.** A pale fill with a same-hue hairline border and same-hue text reads as faux neon. `src/index.css` drops the hairline whenever a `-50`/`-100` fill meets a same-hue `-100` to `-300` border (status, semantic and accent hues), so badges, alerts and notices read as soft solid blocks. Focus rings are untouched.
 
 **Elevation.** Mostly flat. Borders separate surfaces before shadows do.
 - Resting cards and controls: `shadow-2xs` or `shadow-xs`.
 - Popovers and dropdowns: `shadow-lg` to `shadow-xl`.
 - Modals: `shadow-2xl`.
 
-**Motion.** Short and functional.
-- Hover and color changes: `transition-colors` (or `transition-all`) at the default 150 ms.
-- Modals and menus enter with CSS entrance animations in `src/index.css` (`.animate-in`, `.fade-in`, `.zoom-in-95`, `.slide-in-from-top-*`, `.slide-in-from-bottom-*` backed by `@keyframes jat-enter`). Under `@media (prefers-reduced-motion: reduce)`, `.animate-in` animations are disabled.
+**Motion.** Fast with a small settle (playbook): 160 to 200 ms, nothing tilting or looping during data work.
+- Buttons and `role="button"` ease colour, border, shadow and transform over 180 ms and settle on `--jat-ease-settle` (`cubic-bezier(0.34, 1.4, 0.64, 1)`). Pressing gives a light spring (`scale(0.97)` over 90 ms). Inputs ease border, ring and fill over 160 ms. These live in `@layer base`, so a component's own `transition-*` utility still wins.
+- Modals and menus enter with CSS entrance animations in `src/index.css` (`.animate-in`, `.fade-in`, `.zoom-in-95`, `.slide-in-from-top-*`, `.slide-in-from-bottom-*` backed by `@keyframes jat-enter`).
+- One reduced-motion guard covers everything: under `@media (prefers-reduced-motion: reduce)` all animations and transitions drop to near zero and the press spring is off.
 - Loading: a lucide `Loader2` with `animate-spin`. No skeleton shimmer.
 
 **Icons.** lucide-react only, stroke style. `w-3.5 h-3.5` inside `text-xs` controls, `w-4 h-4` standalone, `w-5 h-5` in headers. Icons inherit text color unless they carry a status tint.
@@ -197,7 +200,7 @@ Search inputs add a leading `w-3.5 h-3.5 text-slate-400` icon with `pl-9`.
 Label: eyebrow token (4). Value: `text-xs font-semibold text-slate-800`. Missing value: `text-slate-400` reading `Unknown` or `Not listed`.
 
 **Status badge**
-`STATUS_META[status].badge` + `text-xs font-bold border rounded-lg px-2 py-1`, with the status icon in `iconClass` on the left. In menus, use `chipBg` behind each option and a `dot` (`w-2 h-2 rounded-full`) for compact pickers.
+`STATUS_META[status].badge` (soft solid fill, transparent border) + `text-xs font-bold border rounded-lg px-2 py-1`, with the status icon in `iconClass` on the left. In menus, use `chipBg` behind each option and a `dot` (`w-2 h-2 rounded-full`) for compact pickers.
 
 **Pill / tag**
 `text-[10px] font-semibold px-2 py-0.5 rounded-full border` + a semantic tint (3.5).
