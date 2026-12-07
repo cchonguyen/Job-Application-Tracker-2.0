@@ -7,6 +7,9 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <meta name="theme-color" content="#0b7285" />
     <meta name="description" content="Autonomous job application tracking assistant that scrapes job postings, extracts structured attributes, and manages them in a persistent spreadsheet." />
     <meta property="og:title" content="Job Application Easy Tracker" />
@@ -36,9 +39,9 @@
       (function () {
         try {
           var raw = localStorage.getItem('jat-theme');
-          var theme = raw ? JSON.parse(raw) : { mode: 'light', accent: 'cyan' };
+          var theme = raw ? JSON.parse(raw) : { mode: 'dark', accent: 'cyan' };
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var mode = theme.mode === 'dark' || (theme.mode === 'system' && prefersDark) ? 'dark' : 'light';
+          var mode = theme.mode === 'light' || (theme.mode === 'system' && !prefersDark) ? 'light' : 'dark';
           var accents = { cyan: 1, emerald: 1, amber: 1, rose: 1, indigo: 1 };
           var accent = accents[theme.accent] ? theme.accent : 'cyan';
           document.documentElement.dataset.mode = mode;
@@ -46,8 +49,8 @@
           document.documentElement.dataset.accent = accent;
           document.documentElement.style.colorScheme = mode;
         } catch (e) {
-          document.documentElement.dataset.mode = 'light';
-          document.documentElement.dataset.theme = 'light';
+          document.documentElement.dataset.mode = 'dark';
+          document.documentElement.dataset.theme = 'dark';
           document.documentElement.dataset.accent = 'cyan';
         }
       })();

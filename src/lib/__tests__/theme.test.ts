@@ -17,7 +17,7 @@ describe('theme preference helpers', () => {
     expect(isThemeAccent('cyan')).toBe(true);
     expect(isThemeAccent('teal')).toBe(false);
     expect(isThemeAccent('purple')).toBe(false);
-    expect(DEFAULT_THEME.mode).toBe('light');
+    expect(DEFAULT_THEME.mode).toBe('dark');
     expect(DEFAULT_THEME.accent).toBe('cyan');
   });
 
@@ -33,7 +33,7 @@ describe('theme preference helpers', () => {
       accent: 'emerald',
     });
     expect(parseThemePreference(JSON.stringify({ mode: 'neon', accent: 'teal' }))).toEqual({
-      mode: 'light',
+      mode: 'dark',
       accent: 'cyan',
     });
   });

@@ -15,26 +15,38 @@ interface CompanyLogoProps {
   className?: string;
 }
 
+function companyMonogram(company: string): string {
+  const words = (company || '')
+    .trim()
+    .split(/[\s\-_/]+/)
+    .filter(Boolean);
+  if (words.length >= 2) {
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+  const single = words[0] || '?';
+  return single.slice(0, 2).toUpperCase();
+}
+
 export function CompanyLogo({ company, url, size = 'sm', className = '' }: CompanyLogoProps) {
   const resolved = resolveCompanyLogo(url, company, size === 'lg' ? 128 : 64);
   const [failed, setFailed] = useState(false);
-  const initial = (company || '?').charAt(0).toUpperCase();
+  const monogram = companyMonogram(company);
   const box = SIZE_CLASS[size];
 
   if (!resolved || failed) {
     return (
       <div
-        className={`${box} rounded-lg bg-indigo-50 text-indigo-700 font-bold flex items-center justify-center shrink-0 border border-indigo-100 ${className}`}
+        className={`${box} rounded-sm bg-indigo-50 text-indigo-700 font-display font-bold tracking-tight flex items-center justify-center shrink-0 ${className}`}
         aria-hidden
       >
-        {initial}
+        {monogram}
       </div>
     );
   }
 
   return (
     <div
-      className={`${box} rounded-lg bg-white flex items-center justify-center shrink-0 border border-slate-200 overflow-hidden ${className}`}
+      className={`${box} rounded-sm bg-white flex items-center justify-center shrink-0 border border-slate-200 overflow-hidden ${className}`}
     >
       <img
         src={resolved.src}
