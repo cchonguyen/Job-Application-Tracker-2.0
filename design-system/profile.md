@@ -4,7 +4,7 @@ Project profile adopting Harness UI (`.harness/design-system/tokens.css`, `bundl
 
 ## Identity & Tokens
 
-- **Signature hue:** `neon-cyan` (`cyan` default accent, `#0b7285` light / `#4fd8eb` dark, `oklch(50.3% 0.095 210.8)` at step 600). Moves off `indigo` per `adopting.md` so this app stays visually distinct from LiveArchive (`neon-violet`).
+- **Accent:** cyan, kept from before the playbook (`cyan` default accent, set through the kit's legacy `neon-cyan` alias, `#0b7285` light / `#4fd8eb` dark, `oklch(50.3% 0.095 210.8)` at step 600). It keeps this app visually distinct from Concert Tracker (violet). Neon itself is only a spotlight, at most two pieces per page.
 - **Secondary accent overrides:** The user theme picker retains `emerald`, `amber`, `rose`, and `indigo` as optional personal overrides.
 - **Theme mode:** Light, dark, and system (`light`, `dark`, `system`), defaulting to `dark` (design playbook, 2026-12-07) while resolving `system` via `prefers-color-scheme` and setting both `data-mode` and `data-theme` on `<html>`. No `theme-lock`.
 - **Density:** `comfortable` (`body` / `14px`–`15px`) with `compact` spreadsheet cells (`32px`) for dense pipeline scanning.
