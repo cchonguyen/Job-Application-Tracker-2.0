@@ -11,7 +11,8 @@
 - See `.env.example` and `README.md` for the full list.
 
 ## Current Build Status
-- **Live & Verified:** v0.12.x on Cloudflare Workers (jobs.charliechonguyen.com): link and paste ingest, one-click capture bookmarklet (with in-place upgrade of **Needs review** stubs), multi-tier extraction (ATS APIs for nine platforms, Schema.org fast path, Gemini, bot-wall short-circuit), company facts, duplicate warning, Google sign-in per account, search across every status, Google Sheets sync, and owner-only Gmail status suggestions.
-- **Harness:** Engine files synced to claude-harness-hub v3.2.0 (PR #29, 2026-11-12; later engine-only syncs PRs #44, #46, #47).
+- **Live & Verified:** v0.16.x on Cloudflare Workers (jobs.charliechonguyen.com): link and paste ingest, one-click capture bookmarklet (with in-place upgrade of **Needs review** stubs), multi-tier extraction (ATS APIs for ten platforms, Schema.org fast path, Gemini, bot-wall short-circuit), company facts, duplicate warning, Google sign-in per account, search across every status, Google Sheets sync, and owner-only Gmail status suggestions.
+- **Look:** design playbook refresh shipped 2026-12-07 (PRs #71, #73): square corners, solid fills, dark default, settled motion, Space Grotesk display font. The app keeps its own neon-cyan accent.
+- **Harness:** Harness Lite engine from claude-harness-hub (PR #74, 2026-12-14; telemetry log retired in PR #76). The shared rules arrive from the harness plugin.
 - **In Progress:** None
-- **Up Next:** Consolidation slices from PR #50 (provider base class, shared modal, company-name normalizers).
+- **Up Next:** Nothing queued. The PR #50 consolidation shipped in v0.14.0.

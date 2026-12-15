@@ -16,9 +16,6 @@
 - `250` [.spec/SESSION_HANDOFF.md](.spec/SESSION_HANDOFF.md) — Platform handoff
 - `260` [.spec/EXTERNAL_AGENT_RULES.md](.spec/EXTERNAL_AGENT_RULES.md) — External agent contract
 - `270` [.spec/AI_STUDIO_RULES.md](.spec/AI_STUDIO_RULES.md) — Alias to 260
-- `280` [.spec/STATUS_BATCH.jsonl](.spec/STATUS_BATCH.jsonl) — Telemetry batch
-- `290` [.spec/.vibe-checkpoint.json](.spec/.vibe-checkpoint.json) — Vibe checkpoint
-- `295` [.spec/.session-telemetry.json](.spec/.session-telemetry.json) — Session telemetry
 - `298` [.spec/.events](.spec/.events) — Event logs
 
 ## Sector 300 App Code
